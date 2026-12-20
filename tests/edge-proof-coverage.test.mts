@@ -207,7 +207,7 @@ describe('Cloudflare edge-proof Transform Rule coverage (#8402)', () => {
       EDGE_PROOF_TRANSFORM_EXPRESSION,
       `(http.request.uri.path matches "${EDGE_PROOF_PATH_MATCHER_SOURCE}")`,
     );
-    assert.deepEqual([...EDGE_PROOF_PATH_ALTERNATIVES], ['api', 'mcp', 'ask', 'oauth', 'a2a', 'docs/mcp']);
+    assert.deepEqual([...EDGE_PROOF_PATH_ALTERNATIVES], ['api', '_mcp', 'ask', 'oauth', 'a2a', 'docs/mcp']);
     assert.deepEqual(EDGE_PROOF_PATH_PREFIXES, ['/api/', '/mcp', '/ask', '/oauth/', '/a2a', '/docs/mcp']);
   });
 

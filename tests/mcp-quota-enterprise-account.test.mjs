@@ -17,7 +17,7 @@ import {
   readDailyAllowance,
   reserveQuota,
   resolveAccountMcpBudget,
-} from '../api/mcp/quota.ts';
+} from '../api/_mcp/quota.ts';
 import { quotaHandler } from '../api/user/mcp-quota.ts';
 import { apiKeyDailyKey, apiKeyMemberDailyKey, checkBurst } from '../server/_shared/api-key-rate-limit.ts';
 import {

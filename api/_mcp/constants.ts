@@ -28,11 +28,11 @@
 //     Server-side delta audited against its changelog: tool names (SEP-986),
 //     2020-12 schemas, the Origin 403, Client ID Metadata Documents and single
 //     `mcp` scope were already compliant; input validation failures are now
-//     `isError` tool results on 2025-11-25+ (SEP-1303, api/mcp/dispatch.ts).
+//     `isError` tool results on 2025-11-25+ (SEP-1303, api/_mcp/dispatch.ts).
 //     Everything else in it (icons, tasks, URL elicitation, sampling tools) is
 //     optional. `MCP_PROTOCOL_2025_11_25=off` drops it again.
 //   - 2026-07-28 is the handshake-free "modern" era, served per request
-//     (api/mcp/modern.ts) only while `MCP_PROTOCOL_2026_07_28=on`. It never
+//     (api/_mcp/modern.ts) only while `MCP_PROTOCOL_2026_07_28=on`. It never
 //     joins the initialize-negotiated set below. With the flag off (the
 //     default) the server must never answer with its -32022
 //     UnsupportedProtocolVersionError: that error marks a server as modern and
