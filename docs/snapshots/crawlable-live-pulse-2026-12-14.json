@@ -19641,14 +19641,7 @@
       "baselineTo": "2025-12-13",
       "weekMovement": "+58.3% vs prior week",
       "partial": true,
-      "asOf": "2026-12-14T04:50:19.879Z",
-      "liveMonitor": {
-        "in24h": 16,
-        "out24h": 17,
-        "oil7d": 1.54,
-        "bypass7d": 1.19,
-        "darkOut": 15
-      }
+      "asOf": "2026-12-14T04:50:19.879Z"
     },
     "bab_el_mandeb": {
       "disruptionScore": "40",
@@ -19667,14 +19660,7 @@
       "baselineTo": "2025-12-13",
       "weekMovement": "+18% vs prior week",
       "partial": true,
-      "asOf": "2026-12-14T04:50:19.879Z",
-      "liveMonitor": {
-        "in24h": 6,
-        "out24h": 17,
-        "oil7d": 8.09,
-        "bypass7d": 0,
-        "darkOut": 0
-      }
+      "asOf": "2026-12-14T04:50:19.879Z"
     },
     "panama": {
       "disruptionScore": "15",
