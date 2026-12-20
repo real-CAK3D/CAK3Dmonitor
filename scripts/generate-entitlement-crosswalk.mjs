@@ -67,7 +67,7 @@ for (const m of R('src/shared/pro-fresh-rpc.ts').matchAll(/^\s*'(\/api\/[^']+)',
 for (const m of R('src/config/map-layer-definitions.ts').matchAll(/^\s*([a-zA-Z0-9_]+):\s*def\('([^']+)'[^\n]*?,\s*(?:_desktop \? )?'(locked|enhanced)'/gm))
   add('layer', m[2], m[3]);
 // 7. FREE_* caps
-for (const f of ['src/config/panels.ts','convex/constants.ts','src/services/gates/export-resolver.ts','src/services/followed-countries.ts','api/mcp/upgrade-constants.ts'])
+for (const f of ['src/config/panels.ts','convex/constants.ts','src/services/gates/export-resolver.ts','src/services/followed-countries.ts','api/_mcp/upgrade-constants.ts'])
   for (const m of R(f).matchAll(/^export const (FREE_[A-Z_]+)\s*=\s*([^;]+);/gm)) add('cap', m[1], `${m[2].trim()} (${f})`);
 
 
@@ -255,7 +255,7 @@ const SITE_MAP = [
   [/convex\/apiKeys\.ts/,                     { cap: 'desktop.keys', note: 'desktop wm_ key issuance — tier>=1 + desktopKeyAccess on the merged features, capped by maxDesktopKeys' , preds: ['desktopKeyAccess'] }],
   [/server\/_shared\/desktop-key-principal\.ts/, { cap: 'desktop.keys', note: 'scope of a validated wm_ principal: api (owner has apiAccess) vs desktop (desktopKeyAccess or apiAccess, oldest keys up to maxDesktopKeys) — read by the gateway and premium-check; the tier/apiAccess reads in needsDesktopKeyShape only decide whether a pre-deploy cache entry must be refetched for that verdict' , preds: ['apiAccess','desktopKeyAccess','tier'] }],
   [/api\/_user-api-key\.js/,                  { cap: 'desktop.keys', note: 'bootstrap admission of a desktop principal through the shared predicate' , preds: ['desktopKeyAccess'] }],
-  [/api\/mcp\/auth\.ts/,                    { cap: 'desktop.keys', note: 'MCP via wm_ key refuses an owner on a desktop-key plan without current apiAccess (KTD5 downgrade case); free owners keep the #6716 allowance' , preds: ['apiAccess'] }],
+  [/api\/_mcp\/auth\.ts/,                    { cap: 'desktop.keys', note: 'MCP via wm_ key refuses an owner on a desktop-key plan without current apiAccess (KTD5 downgrade case); free owners keep the #6716 allowance' , preds: ['apiAccess'] }],
   [/UnifiedSettings/,                         { cap: 'desktop.keys', note: 'settings chooses the desktop-key box for owners the predicate admits' , preds: ['desktopKeyAccess'] }],
   [/convex\/apiKeys\.ts/,                     { cap: 'api.keys' , preds: ['apiAccess'] }],
   [/convex\/embedKeys\.ts/,                   { cap: 'embed.panels', note: 'wme_ key issuance — tier>=1 + embedAccess, deliberately not apiAccess' , preds: ['embedAccess'] }],
@@ -264,8 +264,8 @@ const SITE_MAP = [
   [/convex\/teamDashboards\.ts/,             { cap: 'dashboards.focus', note: 'publish refuses a focused team dashboard without tabFocus; a seat holder is judged by the team plan' , preds: ['tabFocus'] }],
   [/src\/services\/entitlements\.ts/,        { cap: 'dashboards.focus', note: 'browser predicate for focusing a personal tab — presentation only, the data is already in the plan' , preds: ['tabFocus'] }],
   [/server\/_shared\/travel-risk-export\.ts/, { cap: 'intel.travel_risk', note: 'POST /api/travel-risk-assessment: the dashboard export. The route decides the plan from the merged entitlement before any source is read; a browser session only, no API keys' , preds: ['travelRiskAssessment'] }],
-  [/api\/mcp\/auth\.ts/,                    { cap: 'intel.travel_risk', note: 'MCP pre-check reads the named flag for prepare_travel_risk_assessment; dispatch refuses the tool without it, on every credential door' , preds: ['travelRiskAssessment'] }],
-  [/pro-mcp-gate\.ts|api\/mcp-proxy\.ts|api\/mcp\//, { cap: 'mcp.access' , preds: ['isCallerPremium','resolvePremiumCallerIdentity','mcpAccess','tier'] }],
+  [/api\/_mcp\/auth\.ts/,                    { cap: 'intel.travel_risk', note: 'MCP pre-check reads the named flag for prepare_travel_risk_assessment; dispatch refuses the tool without it, on every credential door' , preds: ['travelRiskAssessment'] }],
+  [/pro-mcp-gate\.ts|api\/mcp-proxy\.ts|api\/_mcp\//, { cap: 'mcp.access' , preds: ['isCallerPremium','resolvePremiumCallerIdentity','mcpAccess','tier'] }],
   [/gates\/export/,                           { cap: 'export.data' , preds: ['dataExport'] }],
   [/analysis-framework-store\.ts/,            { cap: 'analysis.frameworks' , preds: ['hasPremiumAccess'] }],
   [/correlation-engine\/engine\.ts/,          { cap: 'correlation.llm' , preds: ['hasPremiumAccess'] }],
@@ -340,9 +340,9 @@ const SITE_BASELINE = {
   "api/_user-api-key.js::desktopKeyAccess": 1,
   "api/chat-analyst.ts::resolvePremiumCallerIdentity": 1,
   "api/mcp-proxy.ts::resolvePremiumCallerIdentity": 1,
-  "api/mcp/auth.ts::apiAccess": 1,
-  "api/mcp/auth.ts::tier": 1,
-  "api/mcp/skill-extension/generated.ts::tier": 1,
+  "api/_mcp/auth.ts::apiAccess": 1,
+  "api/_mcp/auth.ts::tier": 1,
+  "api/_mcp/skill-extension/generated.ts::tier": 1,
   "api/me/entitlement.ts::isCallerPremium": 1,
   "api/notification-channels.ts::tier": 2,
   "api/v2/shipping/webhooks/[subscriberId].ts::resolvePremiumCallerIdentity": 1,

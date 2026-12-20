@@ -18,7 +18,7 @@ name: Pro bundle freshness
 on:
   pull_request:
     paths:
-      - 'api/mcp/registry/**'
+      - 'api/_mcp/registry/**'
       - 'convex/config/productCatalog.ts'
       - 'public/.well-known/agent-card.json'
       - 'scripts/generate-product-config.mjs'

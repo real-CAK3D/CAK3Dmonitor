@@ -114,7 +114,7 @@ export const STATIC_ROUTE_MANIFEST = Object.freeze([
   ]),
   route('https://worldmonitor.app/mcp', 'mcp', [
     'api/mcp.ts',
-    'api/mcp',
+    'api/_mcp',
     'public/mcp-server.md',
   ]),
   route(`${SITE_ORIGIN}/agent/`, 'agent', [
