@@ -704,6 +704,9 @@ async function proxyDocsLocaleHtml(request: Request, url: URL, host: string): Pr
 }
 
 export const config = {
+  // Vercel runs middleware on Node unless told otherwise, and there the
+  // extensionless imports above fail to load and every page returns a 500.
+  runtime: 'edge',
   matcher: [
     '/mcp',
     '/api/:path*',
